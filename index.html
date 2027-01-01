@@ -17,7 +17,7 @@
 <script>
 // По http качаем сами и показываем проценты. Двойным кликом (file://) fetch не работает, там обычный тег.
 (() => {
-  const src = "game.js?v=42bb15fceb", size = 32557110, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
+  const src = "game.js?v=0db0a648e3", size = 32565131, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
   const run = (url) => { const s = document.createElement('script'); s.src = url; s.onerror = fail; document.body.append(s); };
   const fail = () => {
     text.textContent = 'Не удалось загрузить игру. Проверь интернет.'; box.querySelector('progress')?.remove();
