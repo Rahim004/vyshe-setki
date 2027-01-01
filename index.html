@@ -9,11 +9,32 @@
 <meta name="apple-mobile-web-app-title" content="Выше сетки">
 <meta name="theme-color" content="#17121f">
 <title>Выше сетки</title>
-<link rel="stylesheet" href="style.css?v=0eead10a59">
+<link rel="stylesheet" href="style.css?v=a6e03f3457">
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ui"><p style="padding:20vh 1rem 0;text-align:center">Загружаем игру, около 16 МБ. На телефоне это может занять минуту…</p></div>
-<script src="game.js?v=df73293976"></script>
+<div id="ui"><div style="padding:20vh 1rem 0;text-align:center"><p id="lt" role="status">Загружаем игру, около 16 МБ. На телефоне это может занять минуту…</p></div></div>
+<script>
+// По http качаем сами и показываем проценты. Двойным кликом (file://) fetch не работает, там обычный тег.
+(() => {
+  const src = "game.js?v=42bb15fceb", size = 32557110, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
+  const run = (url) => { const s = document.createElement('script'); s.src = url; s.onerror = fail; document.body.append(s); };
+  const fail = () => {
+    text.textContent = 'Не удалось загрузить игру. Проверь интернет.'; box.querySelector('progress')?.remove();
+    const b = document.createElement('button'); b.textContent = 'Попробовать ещё раз'; b.style.pointerEvents = 'auto'; b.onclick = () => { b.remove(); load(); }; box.append(b);
+  };
+  async function load() {
+    const bar = document.createElement('progress'); bar.max = size; bar.value = 0; bar.style.width = 'min(20rem, 80vw)'; box.append(bar);
+    try {
+      const r = await fetch(src); if (!r.ok) throw new Error(r.status);
+      const parts = [], reader = r.body.getReader(); let got = 0;
+      for (let c; !(c = await reader.read()).done;) { parts.push(c.value); bar.value = got += c.value.length; text.textContent = 'Загружаем игру: ' + Math.min(100, Math.floor(got / size * 100)) + '%'; }
+      if (got !== size) throw new Error('не целиком');
+      run(URL.createObjectURL(new Blob(parts, { type: 'text/javascript' })));
+    } catch (e) { console.warn(e); fail(); }
+  }
+  if (/^https?:$/.test(location.protocol)) load(); else run(src);
+})();
+</script>
 </body>
 </html>
