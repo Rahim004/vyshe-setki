@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Выше сетки">
 <meta name="theme-color" content="#17121f">
 <title>Выше сетки</title>
-<link rel="stylesheet" href="style.css?v=a6e03f3457">
+<link rel="stylesheet" href="style.css?v=98e6342b89">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -17,7 +17,7 @@
 <script>
 // По http качаем сами и показываем проценты. Двойным кликом (file://) fetch не работает, там обычный тег.
 (() => {
-  const src = "game.js?v=e4aaa78b1c", size = 24042362, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
+  const src = "game.js?v=4a789a2b76", size = 24089265, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
   const run = (url) => { const s = document.createElement('script'); s.src = url; s.onerror = fail; document.body.append(s); };
   const fail = () => {
     text.textContent = 'Не удалось загрузить игру. Проверь интернет.'; box.querySelector('progress')?.remove();
