@@ -25,7 +25,7 @@
   let lang; try { lang = JSON.parse(localStorage.getItem('vyshe-setki')).lang; } catch {}
   if (!TEXT[lang]) lang = /^(ru|be|kk|ky|tg|tk|uz|uk)\b/i.test(navigator.languages?.[0] ?? '') ? 'ru' : 'en';
   const L = TEXT[lang]; document.documentElement.lang = lang; document.title = L.title; document.querySelector('[name="apple-mobile-web-app-title"]').content = L.title; document.getElementById('lt').textContent = L.wait;
-  const src = "game.js?v=5f76ece3b2", size = 24419839, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
+  const src = "game.js?v=c0607a8fec", size = 24423943, text = document.getElementById('lt'), box = text.parentNode;      // size: байты game.js без сжатия, вписывает build.mjs
   const run = (url) => { const s = document.createElement('script'); s.src = url; s.onerror = fail; document.body.append(s); };
   const fail = () => {
     text.textContent = L.fail; box.querySelector('progress')?.remove();
